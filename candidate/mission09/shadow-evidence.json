@@ -1,0 +1,57 @@
+{
+  "scope": "local shadow parity; source files and test cases exact SHA-256 matched pinned Mission 08 integration evidence",
+  "count": 586,
+  "failed": 0,
+  "domains": {
+    "aerospace": {
+      "total": 72,
+      "old_pass": 72,
+      "candidate_pass": 72,
+      "parity": 72
+    },
+    "artificial-intelligence": {
+      "total": 73,
+      "old_pass": 73,
+      "candidate_pass": 73,
+      "parity": 73
+    },
+    "energy": {
+      "total": 72,
+      "old_pass": 72,
+      "candidate_pass": 72,
+      "parity": 72
+    },
+    "engineering": {
+      "total": 72,
+      "old_pass": 72,
+      "candidate_pass": 72,
+      "parity": 72
+    },
+    "materials-science": {
+      "total": 72,
+      "old_pass": 72,
+      "candidate_pass": 72,
+      "parity": 72
+    },
+    "neuroscience": {
+      "total": 69,
+      "old_pass": 69,
+      "candidate_pass": 69,
+      "parity": 69
+    },
+    "quantum": {
+      "total": 78,
+      "old_pass": 78,
+      "candidate_pass": 78,
+      "parity": 78
+    },
+    "robotics": {
+      "total": 78,
+      "old_pass": 78,
+      "candidate_pass": 78,
+      "parity": 78
+    }
+  },
+  "validation_level": "L0",
+  "source_license": "NOASSERTION"
+}

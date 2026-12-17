@@ -17,7 +17,8 @@ def compare(actual,expected,*,abs_tol=0.,rel_tol=0.,mapping='exact',numeric='int
     elif type(actual) in (int,float) and type(expected) in (int,float):
         if not math.isfinite(actual) or not math.isfinite(expected):return bad('nonfinite')
         if numeric=='none' and type(actual)!=type(expected):return bad('type_mismatch')
-        if numeric=='int_to_float_for_approx':return good() if math.isclose(actual,expected,abs_tol=abs_tol,rel_tol=rel_tol) else bad('tolerance_exceeded')
+        if numeric=='legacy_m08' and type(expected) is int:return good() if actual==expected else bad('value_mismatch')
+        if numeric in ('int_to_float_for_approx','legacy_m08'):return good() if math.isclose(actual,expected,abs_tol=abs_tol,rel_tol=rel_tol) else bad('tolerance_exceeded')
         return good() if actual==expected else bad('value_mismatch')
     else:return good() if type(actual)==type(expected) and actual==expected else bad('value_mismatch')
     for a,b,p in pairs:

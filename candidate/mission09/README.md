@@ -10,7 +10,7 @@ Use Python 3.12+; install the same structural validator dependencies as Core. Se
 
 ## Limits
 
-Recursive exact and symmetric isclose basic policy; unit checks do not convert; M08 full shadow parity and other comparison policies remain pending.
+Recursive exact and symmetric isclose basic policy; unit checks do not convert; M08 comparator shadow parity independently ran 586/586 prior cases from byte-verified sources; other comparison policies remain pending.
 
 Cross-lane artifact references remain versioned; validation producer status PASS/FAIL/SKIP/ERROR/NOT_RUN is accepted by Benchmark reference schema, while benchmark execution status is separate. Raw artifact SHA-256 differs from benchmark canonical self-hash (exclude digest field before computing). Human rights/scientific clearance remains pending. Do not deploy or release. Prior domain and Core source is unchanged.
 

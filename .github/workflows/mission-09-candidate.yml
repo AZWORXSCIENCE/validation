@@ -31,6 +31,42 @@ jobs:
           ref: 3ede707d434ad20d07630f216fbe8759fc2d67ea
           path: .ci-anchors/energy
           persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/artificial-intelligence
+          ref: 3d175dd286f0e83ee4102cf260f235e426e4dad4
+          path: .ci-anchors/artificial-intelligence
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/robotics
+          ref: 0a743fa32c700e8148338225b2bcb9d3cd883450
+          path: .ci-anchors/robotics
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/quantum
+          ref: 78cb003a07cd86942a5d51c21a0616e503cbde4e
+          path: .ci-anchors/quantum
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/materials-science
+          ref: e95b55fdc66d2a3550cbf5dea9708a16f4f39f82
+          path: .ci-anchors/materials-science
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/neuroscience
+          ref: 105da8cba5044668e37fbd29810fc41e741f5dea
+          path: .ci-anchors/neuroscience
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/aerospace
+          ref: 1542bc4e88367606040e4dc58e2f0adeffa6b4fc
+          path: .ci-anchors/aerospace
+          persist-credentials: false
       - name: Install Core-aligned structural validator
         run: python3 -m pip install --disable-pip-version-check -r candidate/mission09/requirements.txt
       - name: Execute candidate acceptance and regression cases
@@ -38,3 +74,8 @@ jobs:
           AZWORX_ANCHORS: ${{ github.workspace }}/.ci-anchors
         working-directory: candidate/mission09
         run: python3 -B -m unittest -v
+      - name: Mission 08 shadow comparator parity
+        env:
+          AZWORX_ANCHORS: ${{ github.workspace }}/.ci-anchors
+        working-directory: candidate/mission09
+        run: python3 -B shadow_check.py
