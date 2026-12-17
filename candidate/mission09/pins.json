@@ -1,0 +1,14 @@
+{
+  "engineering/concepts/system-modeling/examples.py": {
+    "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+    "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+  },
+  "mathematics/concepts/vectors-2d/examples.py": {
+    "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+    "sha256": "e5313f31b24d653f1196e507e74cd8fb9290efa51df7a585f420aacb7efa8984"
+  },
+  "energy/concepts/energy-storage/examples.py": {
+    "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+    "sha256": "31f8f2dd44bdcb5caec09b159700014da2c011bae319fab25d2066de6006efd2"
+  }
+}

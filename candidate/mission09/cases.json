@@ -1,0 +1,655 @@
+[
+  {
+    "id": "VAL-AC-001",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "exact_value",
+    "target_ref": {
+      "domain_repository": "mathematics",
+      "concept_id": "math.geometry.vectors-2d",
+      "source_revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "source_path": "concepts/vectors-2d/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "vec_dot"
+    },
+    "input": {
+      "u": [
+        3,
+        -4
+      ],
+      "v": [
+        2,
+        5
+      ]
+    },
+    "expected": -14,
+    "comparison_policy": {
+      "policy_id": "exact.int_float_compat.v1",
+      "numeric_coercion": "int_float_exact_equal",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-002",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "exact_value",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "math.geometry.vectors-2d",
+      "source_revision": "350a2de019121866d848c63eee51898d59b455cd",
+      "source_path": "comparator_selftest",
+      "adapter_id": "adapter.comparator-selftest.v0.1",
+      "callable_symbol": "compare_values"
+    },
+    "input": {
+      "actual": true,
+      "expected": 1
+    },
+    "expected": {
+      "matched": false,
+      "failure_code": "boolean_integer_type_mismatch"
+    },
+    "comparison_policy": {
+      "policy_id": "exact.strict.v1",
+      "numeric_coercion": "none",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-003",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "numerical_approx",
+    "target_ref": {
+      "domain_repository": "mathematics",
+      "concept_id": "math.geometry.vectors-2d",
+      "source_revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "source_path": "concepts/vectors-2d/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "vec_dot"
+    },
+    "input": {
+      "u": [
+        0.1,
+        0.2
+      ],
+      "v": [
+        0.3,
+        0.4
+      ]
+    },
+    "expected": 0.11,
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-004",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "numerical_approx",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "continuous_first_order_euler",
+      "target_index": -1
+    },
+    "input": {
+      "x0": 0.0,
+      "u_const": 1.0,
+      "tau_s": 2.0,
+      "gain_k": 5.0,
+      "dt_s": 0.2,
+      "steps": 10
+    },
+    "expected": 3.1606027941427883,
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 0.0001,
+    "rel_tol": 0.0001,
+    "expected_validation_outcome": "FAIL"
+  },
+  {
+    "id": "VAL-AC-005",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "boundary_condition",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "math.geometry.vectors-2d",
+      "source_revision": "350a2de019121866d848c63eee51898d59b455cd",
+      "source_path": "comparator_selftest",
+      "adapter_id": "adapter.comparator-selftest.v0.1",
+      "callable_symbol": "compare_near_zero_pair"
+    },
+    "input": {
+      "actual": 5e-13,
+      "expected": 0.0,
+      "subcase_zero_abs_tol": {
+        "abs_tol": 0.0,
+        "rel_tol": 1e-09
+      },
+      "subcase_explicit_abs_tol": {
+        "abs_tol": 1e-12,
+        "rel_tol": 1e-09
+      }
+    },
+    "expected": {
+      "zero_abs_tol_matches": false,
+      "explicit_abs_tol_matches": true
+    },
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-09,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-006",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "exact_value",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "simulate_discrete_first_order"
+    },
+    "input": {
+      "x0": 0.0,
+      "inputs": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "a_coeff": 0.5,
+      "b_coeff": 0.5,
+      "c_coeff": 1.0,
+      "d_coeff": 0.0
+    },
+    "expected": {
+      "states": [
+        0.0,
+        0.5,
+        0.75,
+        0.875
+      ],
+      "outputs": [
+        0.0,
+        0.5,
+        0.75
+      ]
+    },
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact",
+      "sequence_type_policy": "list_or_tuple"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-007",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "compatibility_regression",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "350a2de019121866d848c63eee51898d59b455cd",
+      "source_path": "comparator_selftest",
+      "adapter_id": "adapter.comparator-selftest.v0.1",
+      "callable_symbol": "compare_values"
+    },
+    "input": {
+      "actual": {
+        "states": [
+          0.0,
+          0.5
+        ]
+      },
+      "expected": {
+        "states": [
+          0.0,
+          0.5
+        ],
+        "outputs": [
+          0.0
+        ]
+      }
+    },
+    "expected": {
+      "matched": false,
+      "failure_code": "missing_expected_key",
+      "mismatch_path": "$.outputs"
+    },
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-008",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "compatibility_regression",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "350a2de019121866d848c63eee51898d59b455cd",
+      "source_path": "comparator_selftest",
+      "adapter_id": "adapter.comparator-selftest.v0.1",
+      "callable_symbol": "compare_mapping_key_policies"
+    },
+    "input": {
+      "actual": {
+        "states": [
+          0.0,
+          0.5
+        ],
+        "outputs": [
+          0.0
+        ],
+        "unexpected_extra": 99
+      },
+      "expected": {
+        "states": [
+          0.0,
+          0.5
+        ],
+        "outputs": [
+          0.0
+        ]
+      }
+    },
+    "expected": {
+      "exact_policy_matched": false,
+      "exact_policy_failure_code": "unexpected_actual_key",
+      "exact_policy_mismatch_path": "$.unexpected_extra",
+      "legacy_m07_subset_policy_matched": true
+    },
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-009",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "boundary_condition",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "350a2de019121866d848c63eee51898d59b455cd",
+      "source_path": "comparator_selftest",
+      "adapter_id": "adapter.comparator-selftest.v0.1",
+      "callable_symbol": "compare_values"
+    },
+    "input": {
+      "actual": [
+        0.0,
+        0.5,
+        0.75
+      ],
+      "expected": [
+        0.0,
+        0.5,
+        0.75,
+        0.875
+      ]
+    },
+    "expected": {
+      "matched": false,
+      "failure_code": "sequence_length_mismatch",
+      "actual_length": 3,
+      "expected_length": 4
+    },
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact",
+      "sequence_type_policy": "list_or_tuple"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-010",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "invalid_input",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "continuous_first_order_euler"
+    },
+    "input": {
+      "x0": 0.0,
+      "u_const": 1.0,
+      "tau_s": 2.0,
+      "gain_k": 5.0,
+      "dt_s": 0.1,
+      "steps": true
+    },
+    "expected_error": {
+      "exception_type": "TypeError",
+      "message_substring": "steps must be an integer"
+    },
+    "comparison_policy": {
+      "policy_id": "exception.exact_type.v1",
+      "numeric_coercion": "none",
+      "mapping_key_policy": "exact"
+    },
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-011",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "expected_exception",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "continuous_first_order_exact"
+    },
+    "input": {
+      "x0": 0.0,
+      "u_const": 1.0,
+      "tau_s": 0.0,
+      "gain_k": 5.0,
+      "t_s": 1.0
+    },
+    "expected_error": {
+      "exception_type": "ValueError",
+      "message_substring": "tau_s must be strictly positive"
+    },
+    "comparison_policy": {
+      "policy_id": "exception.exact_type.v1",
+      "numeric_coercion": "none",
+      "mapping_key_policy": "exact"
+    },
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-012",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "unexpected_exception",
+    "target_ref": {
+      "domain_repository": "mathematics",
+      "concept_id": "math.geometry.vectors-2d",
+      "source_revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "source_path": "concepts/vectors-2d/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "vec_dot"
+    },
+    "input": {
+      "u": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "v": [
+        4.0,
+        5.0,
+        6.0
+      ]
+    },
+    "expected": 32.0,
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "expected_validation_outcome": "ERROR"
+  },
+  {
+    "id": "VAL-AC-013",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "invalid_input",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "continuous_first_order_exact"
+    },
+    "input": {
+      "x0": {
+        "$special_float": "NaN"
+      },
+      "u_const": 1.0,
+      "tau_s": 2.0,
+      "gain_k": 5.0,
+      "t_s": 1.0
+    },
+    "expected_error": {
+      "exception_type": "ValueError",
+      "message_substring": "x0 must be finite"
+    },
+    "comparison_policy": {
+      "policy_id": "exception.exact_type.v1",
+      "numeric_coercion": "none",
+      "mapping_key_policy": "exact",
+      "nonfinite_policy": "reject_fail"
+    },
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-014",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "analytical_reference",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "continuous_first_order_exact"
+    },
+    "input": {
+      "x0": 0.0,
+      "u_const": 1.0,
+      "tau_s": 2.0,
+      "gain_k": 5.0,
+      "t_s": 2.0
+    },
+    "expected": 3.1606027941427883,
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "expected_validation_outcome": "PASS"
+  },
+  {
+    "id": "VAL-AC-015",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "unit_dimensional",
+    "target_ref": {
+      "domain_repository": "energy",
+      "concept_id": "energy.fundamentals.energy-storage",
+      "source_revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+      "source_path": "concepts/energy-storage/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "storage_duration_s"
+    },
+    "input": {
+      "energy_capacity_j": 3600.0,
+      "rated_power_w": 1000.0
+    },
+    "expected": 3.6,
+    "actual_declared_unit": {
+      "ucum": "s",
+      "dimension": {
+        "L": 0,
+        "M": 0,
+        "T": 1,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "scale_type": "ratio"
+    },
+    "expected_units": {
+      "ucum": "m",
+      "dimension": {
+        "L": 1,
+        "M": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "scale_type": "ratio"
+    },
+    "unit_check_mode": "dimensional_strict_no_convert",
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12,
+    "expected_validation_outcome": "FAIL"
+  },
+  {
+    "id": "VAL-AC-016",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "numerical_invariant",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "quantum.fundamentals.measurement",
+      "source_revision": "78cb003a07cd86942a5d51c21a0616e503cbde4e",
+      "source_path": "invariant_selftest",
+      "adapter_id": "adapter.invariant-check.v0.1",
+      "callable_symbol": "evaluate_invariant"
+    },
+    "input": {
+      "observed_probabilities": [
+        0.6,
+        0.55
+      ]
+    },
+    "expected": {
+      "invariant_predicate": "sum_to_one",
+      "expected_sum": 1.0,
+      "observed_sum": 1.15,
+      "invariant_satisfied": false,
+      "failure_code": "invariant_violation"
+    },
+    "comparison_policy": {
+      "policy_id": "invariant.predicate.v1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "FAIL"
+  },
+  {
+    "id": "VAL-AC-017",
+    "contract_id": "validation.case-spec.v0.1",
+    "category": "resource_limit",
+    "target_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "simulate_discrete_first_order"
+    },
+    "input": {
+      "synthetic_oversized_input_descriptor": {
+        "x0": 0.0,
+        "inputs_length": 5001,
+        "fill_value": 1.0,
+        "a_coeff": 0.5,
+        "b_coeff": 0.5
+      },
+      "configured_max_sequence_length": 5000
+    },
+    "expected_error": {
+      "status": "ERROR",
+      "failure_code": "resource_limit_exceeded",
+      "limit_violated": "sequence_length"
+    },
+    "comparison_policy": {
+      "policy_id": "exception.exact_type.v1",
+      "numeric_coercion": "none",
+      "mapping_key_policy": "exact"
+    },
+    "expected_validation_outcome": "ERROR"
+  },
+  {
+    "id": "VAL-AC-018",
+    "contract_id": "validation.result-record.v0.1",
+    "category": "skip_not_run_accounting",
+    "target_ref": {
+      "domain_repository": "validation",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "350a2de019121866d848c63eee51898d59b455cd",
+      "source_path": "accounting_selftest",
+      "adapter_id": "adapter.comparator-selftest.v0.1",
+      "callable_symbol": "verify_status_accounting"
+    },
+    "input": {
+      "skip_case_adapter": "adapter.optional-unapproved.v0.1",
+      "skip_if_adapter_unavailable": true,
+      "unexecuted_case_id": "VAL-UNEXECUTED-EXAMPLE"
+    },
+    "expected": {
+      "skip_record_status": "SKIP",
+      "skip_counted_as_pass": false,
+      "skip_actual_result_is_null": true,
+      "strict_ci_exit_nonzero_on_skip": true,
+      "not_run_record_status": "NOT_RUN",
+      "not_run_actual_result_is_null": true,
+      "not_run_executed_at_utc_is_null": true
+    },
+    "comparison_policy": {
+      "policy_id": "exact.strict.v1",
+      "numeric_coercion": "none",
+      "mapping_key_policy": "exact"
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0,
+    "expected_validation_outcome": "PASS"
+  }
+]

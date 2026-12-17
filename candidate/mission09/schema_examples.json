@@ -1,0 +1,178 @@
+{
+  "validation.case-spec.v0.1": {
+    "contract_id": "validation.case-spec.v0.1",
+    "case_id": "val.eng.sysmod.exact-t-eq-tau.v1",
+    "case_version": "0.1.0",
+    "concept_id": "engineering.fundamentals.system-modeling",
+    "domain_repository": "engineering",
+    "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+    "source_path": "concepts/system-modeling/examples.py",
+    "target": {
+      "adapter_id": "adapter.direct-callable.v0.1",
+      "callable_symbol": "continuous_first_order_exact",
+      "target_field": null,
+      "target_index": null
+    },
+    "category": "analytical_reference",
+    "inputs": {
+      "x0": 0.0,
+      "u_const": 1.0,
+      "tau_s": 2.0,
+      "gain_k": 5.0,
+      "t_s": 2.0
+    },
+    "input_units": {
+      "tau_s": {
+        "ucum": "s",
+        "si_display": "s",
+        "dimension": {
+          "L": 0,
+          "M": 0,
+          "T": 1,
+          "I": 0,
+          "Theta": 0,
+          "N": 0,
+          "J": 0
+        },
+        "angle_rad_exp": 0,
+        "scale_type": "ratio"
+      },
+      "t_s": {
+        "ucum": "s",
+        "si_display": "s",
+        "dimension": {
+          "L": 0,
+          "M": 0,
+          "T": 1,
+          "I": 0,
+          "Theta": 0,
+          "N": 0,
+          "J": 0
+        },
+        "angle_rad_exp": 0,
+        "scale_type": "ratio"
+      }
+    },
+    "expectation": {
+      "kind": "value",
+      "expected_result": 3.1606027941427883,
+      "expected_error": null,
+      "expected_invariant": null
+    },
+    "comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12,
+      "tolerance_unit": "1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact",
+      "sequence_type_policy": "list_or_tuple",
+      "nonfinite_policy": "reject_fail"
+    },
+    "expected_type": "number",
+    "expected_shape": null,
+    "expected_units": {
+      "ucum": "1",
+      "si_display": "1",
+      "dimension": {
+        "L": 0,
+        "M": 0,
+        "T": 0,
+        "I": 0,
+        "Theta": 0,
+        "N": 0,
+        "J": 0
+      },
+      "angle_rad_exp": 0,
+      "scale_type": "ratio",
+      "quantity_kind": "normalized_abstract_state"
+    },
+    "unit_check_mode": "dimensional_strict_no_convert",
+    "oracle": {
+      "method": "independent_high_precision",
+      "justification": "Independent 50-digit mpmath evaluation of 5*(1 - exp(-1)) = 3.16060279414278839202238114919... rounded to IEEE 754 binary64 (3.1606027941427883); abs_err vs exact is 9.202e-17 (< 0.5 ulp). rel_tol=1e-12 provides cross-platform exp() safety without hiding discretization errors.",
+      "precision_digits": 50
+    },
+    "source_citations": [
+      "azworx_eng_sysmod_m08",
+      "ieee754_2019",
+      "pep485_2015",
+      "oberkampf_roy_2010"
+    ],
+    "resource_limits": {
+      "max_wall_time_ms": 2000,
+      "max_memory_mb": 128,
+      "max_sequence_length": 5000,
+      "max_nesting_depth": 8,
+      "max_output_bytes": 65536
+    },
+    "scientific_assumptions": [
+      "Continuous-time linear time-invariant first-order ODE with constant step forcing u for t >= 0.",
+      "IEEE 754 binary64 arithmetic."
+    ],
+    "known_limitations": [
+      "Code/analytical verification only; does not establish empirical fidelity of any physical system.",
+      "L0 engineering draft; pending human scientific review and rights clearance."
+    ],
+    "governance": {
+      "validation_level_scope": "L0",
+      "license": "NOASSERTION",
+      "auto_promotion_prohibited": true
+    }
+  },
+  "validation.result-record.v0.1": {
+    "contract_id": "validation.result-record.v0.1",
+    "case_spec_ref": {
+      "case_id": "val.eng.sysmod.exact-t-eq-tau.v1",
+      "case_version": "0.1.0",
+      "case_spec_sha256": null
+    },
+    "implementation_ref": {
+      "domain_repository": "engineering",
+      "concept_id": "engineering.fundamentals.system-modeling",
+      "source_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "source_path": "concepts/system-modeling/examples.py",
+      "callable_symbol": "continuous_first_order_exact",
+      "adapter_id": "adapter.direct-callable.v0.1"
+    },
+    "execution_id": "not-executed-research-proposal",
+    "executed_at_utc": null,
+    "execution_environment": null,
+    "actual_inputs": null,
+    "expected_result": 3.1606027941427883,
+    "actual_result": null,
+    "applied_comparison_policy": {
+      "policy_id": "float.isclose_symmetric_pep485.v1",
+      "abs_tol": 1e-12,
+      "rel_tol": 1e-12,
+      "tolerance_unit": "1",
+      "numeric_coercion": "int_to_float_for_approx",
+      "mapping_key_policy": "exact",
+      "sequence_type_policy": "list_or_tuple",
+      "nonfinite_policy": "reject_fail"
+    },
+    "metrics": null,
+    "expected_exception": null,
+    "observed_exception": null,
+    "status": "NOT_RUN",
+    "failure_reason": null,
+    "resource_limit_outcome": null,
+    "execution_evidence": null,
+    "provenance": {
+      "runner_commit": null,
+      "spec_source_path": "validation/ACCEPTANCE_CASES.json",
+      "ai_assistance_disclosure": "Proposed example record authored during Mission 09 research-only handoff; not executed."
+    },
+    "scientific_limitations": [
+      "Example NOT_RUN schema illustration only; no production validation execution has occurred.",
+      "Computational validation does not establish empirical scientific truth or peer review."
+    ],
+    "review_status": {
+      "validation_level": "L0",
+      "human_scientific_review": "pending",
+      "rights_clearance": "pending",
+      "auto_promotion_prohibited": true,
+      "license": "NOASSERTION"
+    }
+  }
+}
