@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "2bb3d486f74f125f1a2f6c2494f0046df39af9f3a61b517cfed6d088f8ba49e6",
+  "files": {
+    "ACCEPTANCE_CASES.json": "3f5a1da488d5487126222629bc5d5f3707a6d4558d2673d9be9113935642af28",
+    "CONTRACT_PROPOSAL.json": "9f805c2244be729360c7c31324830153843bffffff13b738a9c0c3a37ea356df",
+    "IMPLEMENTATION_HANDOFF.md": "7e489eaa35c2a2a8c1c56ad659abcf8044f3f24c7573f71bbadd45226422ad4e",
+    "MANIFEST.json": "243d8d513809c776647c3b094815c6b263173b5f75dd2941a39a6345f0622b45",
+    "REFERENCES.bib": "8643872a623384cd03ef74ea3010291581152b8f47b83e8884678f438793d8e7",
+    "RESEARCH_REPORT.md": "ef3903ea65d40e91980118f43ef9b907f52e94477cddd3f79d2d4d28d9bbcf0f",
+    "REUSE_MATRIX.json": "8f334a9ffc6fa45afe0e102a61259289e29455415c099b081c3af811c535226c",
+    "RISK_REGISTER.md": "1448f7519bcfc434a381558ed75827320240c69d5bfa80ec1689b6b2c74d5754",
+    "SOURCE_REGISTRY.json": "7f7b101430acb4379a1be52b42ccb078d67aba0adaa59010156b118e073c3e08"
+  },
+  "cases_NOT_RUN": 18,
+  "source_registry_entries": 40,
+  "bibtex_key_parity": true,
+  "missing_case_source_keys": {},
+  "schema_checks": [
+    {
+      "contract": "validation.case-spec.v0.1",
+      "status": "EXAMPLE_REJECTED",
+      "errors": [
+        "Additional properties are not allowed ('category', 'domain_repository', 'expectation', 'expected_shape', 'expected_type', 'expected_units', 'governance', 'input_units', 'inputs', 'known_limitations', 'oracle', 'resource_limits', 'scientific_assumptions', 'source_citations', 'source_path', 'target', 'unit_check_mode' were unexpected)"
+      ]
+    },
+    {
+      "contract": "validation.result-record.v0.1",
+      "status": "EXAMPLE_REJECTED",
+      "errors": [
+        "Additional properties are not allowed ('actual_inputs', 'actual_result', 'applied_comparison_policy', 'case_spec_ref', 'executed_at_utc', 'execution_environment', 'execution_evidence', 'execution_id', 'expected_exception', 'expected_result', 'failure_reason', 'implementation_ref', 'metrics', 'observed_exception', 'provenance', 'resource_limit_outcome', 'scientific_limitations' were unexpected)"
+      ]
+    }
+  ],
+  "domain_probes": [
+    {
+      "id": "VAL-AC-001",
+      "actual": -14,
+      "expected": -14,
+      "pass": true
+    },
+    {
+      "id": "VAL-AC-014 analytical value",
+      "actual": 3.1606027941427883,
+      "expected": 3.1606027941427883,
+      "pass": true
+    },
+    {
+      "id": "VAL-AC-006 domain output",
+      "actual": {
+        "states": [
+          0,
+          0.5,
+          0.75,
+          0.875
+        ],
+        "outputs": [
+          0,
+          0.5,
+          0.75
+        ]
+      },
+      "expected": {
+        "states": [
+          0,
+          0.5,
+          0.75,
+          0.875
+        ],
+        "outputs": [
+          0,
+          0.5,
+          0.75
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "repository": "validation",
+  "baseline": "350a2de019121866d848c63eee51898d59b455cd",
+  "status": "reserved",
+  "validation_level": "L0",
+  "license": "NOASSERTION"
+}
