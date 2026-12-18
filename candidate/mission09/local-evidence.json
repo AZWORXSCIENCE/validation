@@ -1,0 +1,56 @@
+{
+  "status": "candidate-local-pass",
+  "case_count": 18,
+  "tests_passed": 20,
+  "failed": 0,
+  "skipped": 0,
+  "test_names": [
+    "test_VAL_AC_001 (test_mission09.Acceptance.test_VAL_AC_001)",
+    "test_VAL_AC_002 (test_mission09.Acceptance.test_VAL_AC_002)",
+    "test_VAL_AC_003 (test_mission09.Acceptance.test_VAL_AC_003)",
+    "test_VAL_AC_004 (test_mission09.Acceptance.test_VAL_AC_004)",
+    "test_VAL_AC_005 (test_mission09.Acceptance.test_VAL_AC_005)",
+    "test_VAL_AC_006 (test_mission09.Acceptance.test_VAL_AC_006)",
+    "test_VAL_AC_007 (test_mission09.Acceptance.test_VAL_AC_007)",
+    "test_VAL_AC_008 (test_mission09.Acceptance.test_VAL_AC_008)",
+    "test_VAL_AC_009 (test_mission09.Acceptance.test_VAL_AC_009)",
+    "test_VAL_AC_010 (test_mission09.Acceptance.test_VAL_AC_010)",
+    "test_VAL_AC_011 (test_mission09.Acceptance.test_VAL_AC_011)",
+    "test_VAL_AC_012 (test_mission09.Acceptance.test_VAL_AC_012)",
+    "test_VAL_AC_013 (test_mission09.Acceptance.test_VAL_AC_013)",
+    "test_VAL_AC_014 (test_mission09.Acceptance.test_VAL_AC_014)",
+    "test_VAL_AC_015 (test_mission09.Acceptance.test_VAL_AC_015)",
+    "test_VAL_AC_016 (test_mission09.Acceptance.test_VAL_AC_016)",
+    "test_VAL_AC_017 (test_mission09.Acceptance.test_VAL_AC_017)",
+    "test_VAL_AC_018 (test_mission09.Acceptance.test_VAL_AC_018)",
+    "test_both_examples (test_mission09.SchemaRepair.test_both_examples)",
+    "test_invalid_expectation (test_mission09.SchemaRepair.test_invalid_expectation)"
+  ],
+  "command": "python -B -m unittest -v",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "dependency_local_rpds_py": "2026.6.3",
+  "dependency_ci_rpds_py": "2026.5.1 (Core pin)",
+  "pinned_domain_files": {
+    "engineering/concepts/system-modeling/examples.py": {
+      "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+    },
+    "mathematics/concepts/vectors-2d/examples.py": {
+      "revision": "0307a587a34ceb0c84aeb8eee2a0c5c8a19605be",
+      "sha256": "e5313f31b24d653f1196e507e74cd8fb9290efa51df7a585f420aacb7efa8984"
+    },
+    "energy/concepts/energy-storage/examples.py": {
+      "revision": "3ede707d434ad20d07630f216fbe8759fc2d67ea",
+      "sha256": "31f8f2dd44bdcb5caec09b159700014da2c011bae319fab25d2066de6006efd2"
+    }
+  },
+  "validation_level": "L0",
+  "license": "NOASSERTION",
+  "rights_review": "pending",
+  "human_scientific_review": "pending",
+  "limits": [
+    "Test scenarios adapted from Gemini structured inputs; expected-negative outcomes count as passing assertions, not successful model runs.",
+    "No third-party source copied; checkout and check pinned source bytes for test-only execution.",
+    "No claim of independent reproduction, empirical validation, or release."
+  ]
+}

@@ -1,0 +1,401 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.invalid/proposals/validation.case-spec.v0.1.schema.json",
+  "title": "Proposed AZWORXSCIENCE Validation Case Specification v0.1 (Non-Production)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "case_id",
+    "case_version",
+    "concept_id",
+    "domain_repository",
+    "source_revision",
+    "source_path",
+    "target",
+    "category",
+    "inputs",
+    "expectation",
+    "comparison_policy",
+    "expected_type",
+    "oracle",
+    "source_citations",
+    "resource_limits",
+    "scientific_assumptions",
+    "known_limitations",
+    "governance"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "validation.case-spec.v0.1"
+    },
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,127}$"
+    },
+    "case_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "concept_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*){2,}$"
+    },
+    "source_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "comparison_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_id",
+        "abs_tol",
+        "rel_tol",
+        "numeric_coercion",
+        "mapping_key_policy",
+        "sequence_type_policy",
+        "nonfinite_policy"
+      ],
+      "properties": {
+        "policy_id": {
+          "type": "string"
+        },
+        "abs_tol": {
+          "type": "number",
+          "minimum": 0.0
+        },
+        "rel_tol": {
+          "type": "number",
+          "minimum": 0.0,
+          "exclusiveMaximum": 1.0
+        },
+        "tolerance_unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "numeric_coercion": {
+          "enum": [
+            "none",
+            "int_to_float_for_approx",
+            "int_float_exact_equal"
+          ]
+        },
+        "mapping_key_policy": {
+          "enum": [
+            "exact",
+            "subset_expected_legacy_m07"
+          ]
+        },
+        "sequence_type_policy": {
+          "enum": [
+            "list_or_tuple",
+            "strict_list"
+          ]
+        },
+        "nonfinite_policy": {
+          "enum": [
+            "reject_fail",
+            "allow_inf_sign_match"
+          ]
+        }
+      }
+    },
+    "domain_repository": {
+      "type": "string",
+      "enum": [
+        "mathematics",
+        "physics",
+        "chemistry",
+        "biology",
+        "statistics",
+        "computer-science",
+        "astronomy",
+        "earth-science",
+        "artificial-intelligence",
+        "robotics",
+        "quantum",
+        "engineering",
+        "energy",
+        "materials-science",
+        "neuroscience",
+        "aerospace",
+        "validation"
+      ]
+    },
+    "source_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "adapter_id": {
+          "type": "string",
+          "enum": [
+            "adapter.direct-callable.v0.1",
+            "adapter.comparator-selftest.v0.1",
+            "adapter.invariant-check.v0.1",
+            "adapter.deterministic-replay.v0.1",
+            "adapter.convergence-study.v0.1",
+            "adapter.legacy-m08-compat.v0.1",
+            "adapter.legacy-m07-compat.v0.1"
+          ]
+        },
+        "callable_symbol": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*$"
+        },
+        "target_field": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Optional top-level dictionary key selector (e.g., 'final_rel_dE') without arbitrary expressions."
+        },
+        "target_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Optional integer index extracted from sequence return value (e.g., -1 for final Euler trajectory step)."
+        }
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "exact_value",
+        "numerical_approx",
+        "analytical_reference",
+        "boundary_condition",
+        "invalid_input",
+        "expected_exception",
+        "unexpected_exception",
+        "numerical_invariant",
+        "metamorphic_relation",
+        "convergence_order",
+        "unit_dimensional",
+        "deterministic_replay",
+        "resource_limit",
+        "skip_not_run_accounting",
+        "compatibility_regression"
+      ]
+    },
+    "inputs": {
+      "type": "object"
+    },
+    "allow_special_float_inputs": {
+      "type": "boolean"
+    },
+    "input_units": {
+      "type": "object"
+    },
+    "expectation": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "value",
+            "error",
+            "invariant"
+          ]
+        },
+        "expected_result": {
+          "description": "Expected JSON scalar, array, nested object, null, or tagged complex {'real': number, 'imag': number}."
+        },
+        "expected_error": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "exception_type": {
+              "type": "string",
+              "enum": [
+                "ValueError",
+                "TypeError",
+                "KeyError",
+                "IndexError",
+                "ZeroDivisionError",
+                "OverflowError",
+                "ArithmeticError"
+              ]
+            },
+            "message_substring": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "expected_invariant": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "predicate": {
+              "type": "string",
+              "enum": [
+                "nonnegative",
+                "strictly_positive",
+                "bounded_interval",
+                "sum_to_one",
+                "conservation_residual",
+                "deterministic_replay",
+                "convergence_order_range",
+                "metamorphic_equality"
+              ]
+            },
+            "params": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    },
+    "expected_type": {
+      "type": "string",
+      "enum": [
+        "integer",
+        "number",
+        "boolean",
+        "string",
+        "null",
+        "array",
+        "object",
+        "complex_object",
+        "exception"
+      ]
+    },
+    "expected_shape": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "expected_units": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "unit_check_mode": {
+      "type": "string",
+      "enum": [
+        "dimensional_strict_no_convert",
+        "dimensional_compatible_convert",
+        "exact_symbol",
+        "not_applicable"
+      ]
+    },
+    "oracle": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "analytical_closed_form",
+            "hand_calculated_exact",
+            "independent_reference_impl",
+            "independent_high_precision",
+            "invariant_property",
+            "metamorphic_relation",
+            "convergence_order",
+            "trusted_published_constant",
+            "specification_contract"
+          ]
+        },
+        "justification": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Independent derivation, tolerance rationale, and anti-circularity justification."
+        },
+        "precision_digits": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "source_citations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "resource_limits": {
+      "type": "object",
+      "properties": {
+        "max_wall_time_ms": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 10000
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 512
+        },
+        "max_sequence_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "max_nesting_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "max_output_bytes": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 1048576
+        }
+      }
+    },
+    "scientific_assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "governance": {
+      "type": "object",
+      "properties": {
+        "validation_level_scope": {
+          "type": "string",
+          "const": "L0"
+        },
+        "license": {
+          "type": "string",
+          "const": "NOASSERTION"
+        },
+        "auto_promotion_prohibited": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    }
+  }
+}
